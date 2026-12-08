@@ -1,0 +1,107 @@
+---
+title: "Tanzania site map density dependent shedding"
+author: "DJC"
+date: "10/23/2026"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Site maps
+Basic script to plot out sampling locations for our snail dynamics project in Tanzania. Uses sf and tmap packages
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+library(sf)
+library(ggplot2)
+library(tmap)
+library(tmaptools)
+library(leaflet)
+library(dplyr)
+library(cowplot)
+library(ggspatial)
+library(glmmTMB)
+library(ggeffects)
+
+## Avoids scientific notation, maybe not needed
+#options(scipen = 999)
+```
+
+```{r map, echo=FALSE, warning=FALSE, message=FALSE}
+#Polygon maps - shapefiles from the UC Berkeley library page 
+mymap <- st_read("C:/Users/dcivite/OneDrive - Emory/Emory/Projects/Tanzania/density dependent shedding/maps/tn398yw9512.shp")
+map_country <- st_read("C:/Users/dcivite/OneDrive - Emory/Emory/Projects/Tanzania/density dependent shedding/maps/gn214np6763.shp") 
+mymap2 <- st_read("C:/Users/dcivite/OneDrive - Emory/Emory/Projects/Tanzania/density dependent shedding/maps/ts107jn3602.shp")
+mymap3 <- subset(mymap2, name_1 %in% c("Mwanza", "Simiyu", "Shinyanga"))
+# Mwanza, Simiyu and shinyanga
+
+# Color in Lake Victoria
+mymap$color = rep("land", times=168)
+mymap$color[6] = "water"
+
+```
+```{r WBpoints, echo=FALSE, warning=FALSE, message=FALSE}
+
+master = read.csv("C:/Users/dcivite/OneDrive - Emory/TZField_Data/Monthly_Masterspreadsheets/DCivitelloData/Aug2021_Feb2026SnailData.csv")
+dim(master) # 90006 snails
+
+WBnames = unique(master$District_Waterbody) # 109 WB names
+
+# Subset to waterbodies with infections that occurred on at least four dates
+WB_summary = master %>% filter(Schisto_Pos > 0) %>% group_by(District_Waterbody) %>% summarise(Total_infections = sum(Schisto_Pos, na.rm=T), unique.dates = length(unique(cont_date))) %>% filter(unique.dates > 4)
+
+focal_WB = WB_summary$District_Waterbody
+
+percap_df = master %>% filter(District_Waterbody %in% focal_WB & is.finite(Major))
+dim(percap_df) # 34358 snails in 21 waterbodies w/ infections on at least four dates
+
+#WBs = percap_df %>% group_by(District_Waterbody) %>% summarise(Lat = mean(Lat))
+
+WBs <- read.csv("C:/Users/dcivite/OneDrive - Emory/Emory/Projects/Tanzania/density dependent shedding/maps/DecimalCoords_109WB.csv")
+WBs = WBs %>% filter(District_Waterbody %in% focal_WB)
+
+Village_Lat = aggregate(Lat_dec ~ Village, FUN=mean, data=WBs)
+Village_Long = aggregate(Long_dec ~ Village, FUN=mean, data=WBs)
+```
+
+
+```{r Fig5A, echo=FALSE, warning=FALSE, message=FALSE}
+theme_set(theme_cowplot())
+theme_update(plot.margin = unit(c(0, 0, 0, 0), "cm"))
+
+Fig5A <- ggplot() +  geom_sf(data=mymap3, fill="lightgray") +
+            theme(axis.ticks.length = unit(-1.5, "mm")) +
+            geom_sf(data=map_country, color="black", fill="NA") + 
+            geom_sf(data=mymap, aes(fill=color), color="NA") +
+            geom_point(data=WBs, aes(x=Long_dec , y=Lat_dec)) +
+            geom_sf_label(data=mymap3, aes(label=name_1),nudge_x =c(0.1, -1, 0.75), nudge_y =c(0.1, 0, 0)) +
+            geom_label(data=data.frame(x=32.75, y=-1.5, name="Lake Victoria"), aes(x=x, y=y, label=name)) +
+            ylim(c(-4.5,-0.9)) + xlim(c(31.5,36)) + 
+            scale_fill_manual(values=c("NA", "lightblue")) + theme(legend.position = "none") +
+            xlab("Longitude") + ylab("Latitude") +
+            annotation_scale(location = "bl", width_hint = 0.5)
+Fig5A
+
+library(geodata)
+
+tanzania_sv <- gadm(country = "TZA", level = 0, path = tempdir())
+tanzania_sf <- st_as_sf(tanzania_sv)
+
+inset = ggplot() +
+  geom_sf(data = tanzania_sf,fill = NA, color = "black", size=0.5) +
+  geom_polygon(data = Lake_Victoria,aes(x = long, y = lat, group = group),fill = "lightblue", color = "black", size=0.5) +
+  labs(x=NULL, y=NULL) +
+  theme(axis.text = element_blank(),axis.ticks.length = unit(-0.1, "cm")) +
+  annotate("rect", xmin = 31.1 , xmax = 36.1, ymin = -4.6, ymax = -1,
+           fill = NA, alpha = 0.2, color = "red")
+inset
+
+Fig1 = ggdraw() +
+  draw_plot(Fig5A) +
+  draw_plot(inset, x = 0.8, y = 0.2, width = 0.2, height = 0.2)
+Fig1
+
+save_plot("Map.jpg", Fig1, ncol=1, nrow=1, base_height=5, base_aspect_ratio = 1.1, dpi=600, units="in")
+
+```

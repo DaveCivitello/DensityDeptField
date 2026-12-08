@@ -1,0 +1,166 @@
+---
+title: "Prevalence, per capita cercs and competitor biomass"
+author: "DJC"
+date: "2026-04-27"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r packages}
+
+library(glmmTMB)
+library(tidyverse)
+library(sjPlot)
+library(mgcv)
+library(gratia)
+
+```
+
+
+```{r cars}
+master = read.csv("C:/Users/dcivite/OneDrive - Emory/TZField_Data/Monthly_Masterspreadsheets/DCivitelloData/Aug2021_Feb2026SnailData.csv")
+dim(master) # 90006 snails
+
+WBnames = unique(master$District_Waterbody) # 109 WB names
+
+# Subset to waterbodies with infections that occurred on at least four dates
+WB_summary = master %>% filter(Schisto_Pos > 0) %>% group_by(District_Waterbody) %>% summarise(Total_infections = sum(Schisto_Pos, na.rm=T), unique.dates = length(unique(cont_date))) %>% filter(unique.dates > 4)
+
+focal_WB = WB_summary$District_Waterbody
+
+percap_df = master %>% filter(District_Waterbody %in% focal_WB & is.finite(Major))
+dim(percap_df) # 34358 snails in 21 waterbodies w/ infections on at least four dates
+
+site_visits = percap_df %>% group_by(District_Waterbody, Phase) %>% summarise(snails = mean(Bulinus_Number_Collected)); dim(site_visits)
+
+```
+```{r}
+# Previously, we used datathief to get the weight-length regression from Coles 1969
+# This indicated wet mass (mg) = 0.1012*L^3 (mm^3)
+
+# Also introduce jittered date for use with corCAR1 below. This has a correlation of 1 w/ cont_date (sd = 0.011)
+set.seed(50)
+percap_df <- percap_df %>% mutate(Biomass = 0.1012*(Major^3)/1000,
+                                  jit.date = jitter(cont_date, amount=0.1)) # Biomass in g
+plot(jit.date ~ cont_date, percap_df)
+sd(percap_df$jit.date - percap_df$cont_date)
+
+WB_biomass <- percap_df %>% group_by(District_Waterbody, cont_date) %>% summarise(Total_Biomass = sum(Biomass, na.rm=T))
+
+median_biomass <- WB_biomass %>% filter(Total_Biomass > 0) %>% group_by(District_Waterbody) %>% summarise(Median_Biomass = median(Total_Biomass))
+
+percap_df <- left_join(percap_df, WB_biomass, by=c("District_Waterbody", "cont_date"))
+percap_df <- left_join(percap_df, median_biomass, by=c("District_Waterbody"))
+
+# Calculates competitor biomass
+percap_df <- percap_df %>% mutate(Comp_biomass = Total_Biomass - Biomass)
+
+# Center and scale competitior biomass w/in each waterbody
+percap_df <- percap_df %>% group_by(District_Waterbody) %>%
+                          mutate(Cent_Comp_biomass = Comp_biomass - Median_Biomass)
+
+dim(percap_df) # 34,358 snails
+```
+
+
+```{r}
+
+# Needed for random effects in gam()
+percap_df$District_Waterbody = as.factor(percap_df$District_Waterbody)
+percap_df$Phase = as.factor(percap_df$Phase)
+
+m_inf2 = gam(Schisto_Pos ~ Biomass  + Cent_Comp_biomass + s(cont_date, k=25) + 
+            s(District_Waterbody, bs="re") +
+              s(Phase, bs="re") +
+            s(District_Waterbody, Cent_Comp_biomass, bs="re"),
+          family=binomial, data=percap_df, method="REML")
+summary(m_inf2)
+gam.check(m_inf2)
+plot(m_inf2)
+
+gratia::draw(m_inf2, residuals=F, parametric=T)
+
+p_inf2_bmass = conditional_values(m_inf2, condition=list("Biomass", "Cent_Comp_biomass" = 0), exclude=list( "s(District_Waterbody)", "s(District_Waterbody,Cent_Comp_biomass)"), scale="response")
+
+# Makes conditional infection probability plot for biomass
+p_1_bm = ggplot(p_inf2_bmass, aes(x=Biomass, y=.fitted, ymin=.lower_ci, ymax=.upper_ci)) + geom_line() + geom_ribbon(alpha=0.1) + theme_classic() +
+  labs(x="Focal host biomass, mg", y="Conditional probability of infection")
+p_1_bm
+
+# Makes conditional infection probability plot for time
+p_inf2_time = conditional_values(m_inf2, condition=list("cont_date"), exclude=list( "s(District_Waterbody)", "s(District_Waterbody,Cent_Comp_biomass)"), scale="response")
+p_1_time = ggplot(p_inf2_time, aes(x=as.Date("2021-08-23") + cont_date, y=.fitted, ymin=.lower_ci, ymax=.upper_ci)) + geom_line() + geom_ribbon(alpha=0.1) + theme_classic() +
+  labs(x="Date", y="Conditional probability of infection")
+p_1_time +scale_x_date(date_labels = "%b %Y", breaks = c(as.Date("2021-08-23") + (0:4)*365))
+
+p_inf2_compbio = conditional_values(m_inf2, condition=c("Cent_Comp_biomass"), exclude=list( "s(District_Waterbody)", "s(District_Waterbody,Cent_Comp_biomass)"), scale="response")
+p_inf2_cb_wb = conditional_values(m_inf2, condition=c("Cent_Comp_biomass", "District_Waterbody"), scale="response")
+p_1_cbm = ggplot(p_inf2_compbio, aes(x=Cent_Comp_biomass, y=.fitted, ymin=.lower_ci, ymax=.upper_ci)) + geom_line() + geom_ribbon(alpha=0.1) + theme_classic() +
+  labs(x="Centered competitor biomass, mg", y="Conditional probability of infection")
+p_1_cbm
+
+
+library(patchwork)
+p1 = p_1_bm/p_1_time/p_1_cbm + plot_layout(axes = "collect") + plot_annotation(tag_levels = 'A') & theme(plot.tag.position = c(0.2, 1),
+    plot.tag = element_text(face = "bold"))
+# ggsave(filename="C:/Users/dcivite/OneDrive - Emory/Emory/Projects/Tanzania/density dependent shedding/Fig1.tif", plot=p1, width=4, height=8, units="in", dpi=300)
+
+```
+
+
+```{r}
+# Subset to onlyn infected individuals -> 2392 snails
+percap_inf_snails <- percap_df %>% filter(Schisto_Pos == 1); dim(percap_inf_snails)
+
+# Center and scale again to preserve statistical utility of centering for this analysis
+WB_median_comp_biomass_Inf <- percap_inf_snails %>% group_by(District_Waterbody) %>% summarise(Med_inf_Comp_biomass = median(Comp_biomass, na.rm=T))
+
+percap_inf_snails <- left_join(percap_inf_snails, WB_median_comp_biomass_Inf, by=c("District_Waterbody"))
+
+percap_inf_snails <- percap_inf_snails %>% group_by(District_Waterbody) %>% 
+                          mutate(Cent_Inf_Comp_biomass = Comp_biomass - Med_inf_Comp_biomass)
+
+```
+
+```{r}
+percap_inf_snails$District_Waterbody = as.factor(percap_inf_snails$District_Waterbody)
+
+# gam.check() showed that k=15 is sufficient, but takes a long time (235 iterations, edf 4.67)
+m1b = gamm(round(Total_Schist_No) ~ Biomass  + Cent_Comp_biomass + s(cont_date, k=15) + 
+            s(District_Waterbody, bs="re") +
+            s(District_Waterbody, Cent_Comp_biomass, bs="re"),
+          correlation = corCAR1(form = ~ jit.date | District_Waterbody),
+          family=nb, data=percap_inf_snails, niterPQL=1000)
+gam.check(m1b$gam)
+summary(m1b$gam)
+summary(m1b$lme)
+plot(m1b$gam)
+
+
+p_cerc_bmass = conditional_values(m1b$gam, condition=list("Biomass", "Cent_Comp_biomass" = 0), exclude=list( "s(District_Waterbody)", "s(District_Waterbody,Cent_Comp_biomass)"), scale="response")
+
+# Makes conditional infection probability plot for biomass
+p_2_bm = ggplot(p_cerc_bmass, aes(x=Biomass, y=.fitted, ymin=.lower_ci, ymax=.upper_ci)) + geom_line() + geom_ribbon(alpha=0.1) + theme_classic() +
+  labs(x="Focal host biomass, mg", y=bquote("Conditional per capita cercarial production, " * ~ d^-1))
+p_2_bm
+
+# Makes conditional infection probability plot for time
+p_cerc_time = conditional_values(m1b$gam, condition=list("cont_date"), exclude=list( "s(District_Waterbody)", "s(District_Waterbody,Cent_Comp_biomass)"), scale="response")
+p_2_time = ggplot(p_cerc_time, aes(x=as.Date("2021-08-23") + cont_date, y=.fitted, ymin=.lower_ci, ymax=.upper_ci)) + geom_line() + geom_ribbon(alpha=0.1) + theme_classic() +
+  labs(x="Date", y=bquote("Conditional per capita cercarial production, " * ~ d^-1))
+p_2_time +scale_x_date(date_labels = "%b %Y", breaks = c(as.Date("2021-08-23") + (0:4)*365))
+
+p_cerc_compbio = conditional_values(m1b$gam, condition=c("Cent_Comp_biomass"), exclude=list( "s(District_Waterbody)", "s(District_Waterbody,Cent_Comp_biomass)"), scale="response")
+p_2_cb_wb = conditional_values(m1b$gam, condition=c("Cent_Comp_biomass", "District_Waterbody"), scale="response")
+p_2_cbm = ggplot(p_2_cb_wb, aes(x=Cent_Comp_biomass, y=.fitted, ymin=.lower_ci, ymax=.upper_ci)) + geom_line() + geom_ribbon(alpha=0.1) + theme_classic() +
+  labs(x="Centered competitor biomass, mg", y=bquote("Conditional per capita cercarial production, " * ~ d^-1))
+p_2_cbm
+
+library(patchwork)
+p2 = p_2_bm/p_2_time/p_2_cbm + plot_layout(axes = "collect") + plot_annotation(tag_levels = 'A') & theme(plot.tag.position = c(0.2, 1),
+    plot.tag = element_text(face = "bold"))
+# ggsave(filename="C:/Users/dcivite/OneDrive - Emory/Emory/Projects/Tanzania/density dependent shedding/Fig2.tif", plot=p2, width=4, height=8, units="in", dpi=600)
+```

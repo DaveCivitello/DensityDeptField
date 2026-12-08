@@ -1,0 +1,110 @@
+,District_Waterbody,District,Village,Waterbody,Lat_dec,Long_dec,Phase
+1,Busega_Kisima cha Hamisi,Busega,Lunala ,Kisima cha Hamisi,-2.616388889,33.94944444,P1
+2,Busega_Lambo/Mto wa Makuyuda Mwabayanda,Busega,Lunala ,Lambo/Mto wa Makuyuda Mwabayanda,-2.418333333,33.79333333,P1
+3,Busega_Mto Lunala,Busega,Lunala ,Mto Lunala,-2.506666667,33.99527778,P1
+4,Busega_Mto wa Makuyuda Isamilo,Busega,Lunala ,Mto wa Makuyuda Isamilo,-2.495,33.87722222,P1
+5,Busega_Mto wa Makuyuda Mwabagikulu,Busega,Lunala ,Mto wa Makuyuda Mwabagikulu,-2.383055556,33.98944444,P1
+6,Busega_Lambo la Mwangimu,Busega,Mkula ,Lambo la Mwangimu,-2.640277778,34.60444444,P1
+7,Busega_Lambo la Wachina,Busega,Mkula ,Lambo la Wachina,-2.739722222,34.65388889,P1
+8,Busega_Kisima cha Dutwa,Busega,Ng_wanhale ,Kisima cha Dutwa,-2.719722222,34.61916667,P1
+9,Busega_Kisima cha Samweli Mahangila,Busega,Ng_wanhale ,Kisima cha Samweli Mahangila,-2.701388889,34.50388889,P1
+10,Busega_Lambo la Balihali,Busega,Ng_wanhale ,Lambo la Balihali,-2.82,34.62194444,P1
+11,Busega_Lambo la Dilanda,Busega,Ng_wanhale ,Lambo la Dilanda,-2.715833333,34.625,P1
+12,Busega_Lambo la Mwabasabi,Busega,Ng_wanhale ,Lambo la Mwabasabi,-2.881666667,34.535,P1
+13,Busega_Kisima cha kwa Juma Madilisha,Busega,Nyangili ,Kisima cha kwa Juma Madilisha,-2.628611111,33.83888889,P1
+14,Busega_Kisima cha kwa Koya,Busega,Nyangili ,Kisima cha kwa Koya,-2.489444444,34.03333333,P1
+15,Busega_Kisima cha kwa Lukanula,Busega,Nyangili ,Kisima cha kwa Lukanula,-2.484722222,33.83111111,P1
+16,Busega_Lambo la kwa Juma Madilisha Site 2,Busega,Nyangili ,Lambo la kwa Juma Madilisha Site 2,-2.624444444,33.8375,P1
+17,Busega_Mtoni kwa Kulwa Mashini,Busega,Nyangili ,Mtoni kwa Kulwa Mashini,-2.521944444,34.00472222,P1
+18,Busega_Kisima cha kwa Makeje,Busega,Shigala ,Kisima cha kwa Makeje,-2.622222222,33.92583333,P1
+19,Busega_Kisima cha Mwakachembeho,Busega,Shigala ,Kisima cha Mwakachembeho,-2.596111111,33.91611111,P1
+20,Busega_Kisima cha Ng'wamashoka,Busega,Shigala ,Kisima cha Ng'wamashoka,-2.596666667,33.76333333,P1
+21,Busega_Lambo la kwa Ndonya,Busega,Shigala ,Lambo la kwa Ndonya,-2.55,33.82888889,P1
+22,Kishapu_Bwawa la Mhumbu,Kishapu,Mwigumbi ,Bwawa la Mhumbu,-3.696111111,33.59222222,P3
+23,Kishapu_Lambo la kwa Weja Site 1,Kishapu,Mwigumbi ,Lambo la kwa Weja Site 1,-3.563055556,33.63472222,P3
+24,Kishapu_Lambo la kwa Weja Site 2,Kishapu,Mwigumbi ,Lambo la kwa Weja Site 2,-3.559722222,33.63416667,P3
+25,Kwimba_Lambo la Igolola,Kwimba,Mwabaratulu ,Lambo la Igolola,-3.090277778,33.65138889,P3
+26,Kwimba_Lambo la kwa Ngeni,Kwimba,Mwabaratulu ,Lambo la kwa Ngeni,-3.048055556,33.66638889,P3
+27,Kwimba_Lambo la Machibula,Kwimba,Mwabaratulu ,Lambo la Machibula,-3.016944444,33.77555556,P3
+28,Kwimba_Lambo la Makologa,Kwimba,Mwabaratulu ,Lambo la Makologa,-2.891944444,33.61666667,P3
+29,Kwimba_Lambo la Nkono Gwantemi,Kwimba,Mwabaratulu ,Lambo la Nkono Gwantemi,-2.879166667,33.67166667,P3
+30,Magu_Kisima cha Mwabalogi,Magu,Iseni ,Kisima cha Mwabalogi,-3.101666667,33.92888889,P1
+31,Magu_Lambo la Joseph Mayunga,Magu,Iseni ,Lambo la Joseph Mayunga,-3.281388889,34.09527778,P1
+32,Magu_Lambo la Mwabulilo Site 1,Magu,Iseni ,Lambo la Mwabulilo Site 1,-3.129722222,33.9675,P1
+33,Magu_Lambo la Mwabulilo Site 2,Magu,Iseni ,Lambo la Mwabulilo Site 2,-3.116944444,33.96833333,P1
+34,Magu_Lambo la Rwanda,Magu,Iseni ,Lambo la Rwanda,-3.27,34.10916667,P1
+35,Magu_Kisima Hang'ongwa,Magu,Kitongo ,Kisima Hang'ongwa,-2.676111111,33.63444444,P1
+36,Magu_Lambo la Luhya Kihinu,Magu,Kitongo ,Lambo la Luhya Kihinu,-2.738611111,33.66166667,P1
+37,Magu_Lambo la Mwabalatulu,Magu,Kitongo ,Lambo la Mwabalatulu,-2.665555556,33.61777778,P1
+38,Magu_Kisima cha Mwakalogi,Magu,Mahaha ,Kisima cha Mwakalogi,-3.501666667,34.355,P1
+40,Magu_Kisima cha Mwamalongo,Magu,Mahaha ,Kisima cha Mwamalongo,-2.819166667,33.81083333,P2
+41,Magu_Lambo la kwa Shahani,Magu,Mahaha ,Lambo la kwa Shahani,-2.921388889,33.92222222,P3
+42,Magu_Lambo la Shule,Magu,Mahaha ,Lambo la Shule,-3.323055556,34.48833333,P1
+43,Magu_Lambo la Shule ya Msingi,Magu,Mahaha ,Lambo la Shule ya Msingi,-3.339166667,34.285,P1
+44,Magu_Kisima cha Mwamaleba,Magu,Nyashoshi ,Kisima cha Mwamaleba,-2.888888889,33.56194444,P1
+45,Magu_Kisima cha Ng'wamanungu,Magu,Nyashoshi ,Kisima cha Ng'wamanungu,-2.851944444,33.60361111,P1
+46,Magu_Lambo la Nkola,Magu,Nyashoshi ,Lambo la Nkola,-2.797777778,33.64583333,P2
+47,Magu_Lambo la Nkoma,Magu,Nyashoshi ,Lambo la Nkoma,-2.918888889,33.72194444,P1
+48,Magu_Lambo la Shoka Bukelebe,Magu,Nyashoshi ,Lambo la Shoka Bukelebe,-2.943611111,33.53916667,P1
+49,Magu_Kisima cha Makelanhyiwa,Magu,Salongwe ,Kisima cha Makelanhyiwa,-2.875555556,33.51527778,P1
+50,Magu_Kisima cha Njundu,Magu,Salongwe ,Kisima cha Njundu,-2.905277778,33.44055556,P1
+51,Magu_Lambo la kwa Maja,Magu,Salongwe ,Lambo la kwa Maja,-2.867777778,33.51083333,P1
+52,Magu_Lambo la Njimya,Magu,Salongwe ,Lambo la Njimya,-2.854444444,33.57694444,P1
+53,Misungwi_Kisima cha Ng'wamapocho,Misungwi,Buganda ,Kisima cha Ng'wamapocho,-2.803333333,33.0575,P1
+54,Misungwi_Lambo la Igogo,Misungwi,Buganda ,Lambo la Igogo,-2.826111111,33.00472222,P1
+55,Misungwi_Lambo la kwa Makongoro,Misungwi,Buganda ,Lambo la kwa Makongoro,-3.008333333,33.21055556,P1
+56,Misungwi_Lambo la Mwabulemo,Misungwi,Buganda ,Lambo la Mwabulemo,-2.995,33.21222222,P1
+57,Misungwi_Mtoni kwa Ng'wamasele,Misungwi,Buganda ,Mtoni kwa Ng'wamasele,-3.007222222,33.1975,P1
+58,Misungwi_Bwawa la Galaya,Misungwi,Gambajiga ,Bwawa la Galaya,-2.821666667,33.35416667,P1
+59,Misungwi_Kisima cha Mwalyanda,Misungwi,Gambajiga ,Kisima cha Mwalyanda,-2.825555556,33.34944444,P1
+60,Misungwi_Lambo la Buchama,Misungwi,Gambajiga ,Lambo la Buchama,-2.889722222,33.3075,P1
+61,Misungwi_Lambo la Butawantemi,Misungwi,Gambajiga ,Lambo la Butawantemi,-2.910833333,33.34888889,P1
+62,Misungwi_Lambo la Ng'wamanonga,Misungwi,Gambajiga ,Lambo la Ng'wamanonga,-2.788888889,33.35083333,P1
+63,Misungwi_Kisima cha Renard Ngeleji,Misungwi,Ikungumhulu ,Kisima cha Renard Ngeleji,-3.2125,33.18,P1
+64,Misungwi_Lambo la Fugo Shinyama,Misungwi,Ikungumhulu ,Lambo la Fugo Shinyama,-3.403055556,33.11944444,P1
+65,Misungwi_Lambo la Machai,Misungwi,Ikungumhulu ,Lambo la Machai,-3.363888889,33.19416667,P1
+66,Misungwi_Lambo la Shimbi George,Misungwi,Ikungumhulu ,Lambo la Shimbi George,-3.163055556,33.14027778,P1
+67,Misungwi_Lambo la Sospeter Walwa,Misungwi,Ikungumhulu ,Lambo la Sospeter Walwa,-3.2625,33.1975,P1
+68,Misungwi_Kisima cha kwa Luhalamla,Misungwi,Maganzo ,Kisima cha kwa Luhalamla,-2.9575,33.3025,P1
+69,Misungwi_Kisima cha Suleya,Misungwi,Maganzo ,Kisima cha Suleya,-2.919722222,33.45611111,P1
+70,Misungwi_Kisima cha Suswa,Misungwi,Maganzo ,Kisima cha Suswa,-2.950833333,33.23,P1
+71,Misungwi_Lambo la Ilinde kwa Lugonda,Misungwi,Maganzo ,Lambo la Ilinde kwa Lugonda,-3.091666667,33.29388889,P1
+72,Misungwi_Lambo la Ng'wiza,Misungwi,Maganzo ,Lambo la Ng'wiza,-2.869166667,33.33916667,P1
+73,Misungwi_Kisima cha Hehela,Misungwi,Mbela ,Kisima cha Hehela,-3.510833333,33.16,P1
+74,Misungwi_Kisima cha Kasekele,Misungwi,Mbela ,Kisima cha Kasekele,-3.621944444,33.26305556,P1
+75,Misungwi_Kisima cha Mapuli,Misungwi,Mbela ,Kisima cha Mapuli,-3.622777778,33.3825,P1
+76,Misungwi_Kisima/Lambo John Mahugija,Misungwi,Mbela ,Kisima/Lambo John Mahugija,-3.605277778,33.23722222,P1
+77,Misungwi_Lambo la kwa Mama Neema,Misungwi,Mbela ,Lambo la kwa Mama Neema,-3.609444444,33.35472222,P1
+78,Misungwi_Kisima cha Longo,Misungwi,Ng_obo ,Kisima cha Longo,-3.301666667,33.17555556,P1
+79,Misungwi_Kisima cha Peter Masele,Misungwi,Ng_obo ,Kisima cha Peter Masele,-3.354444444,33.05583333,P1
+80,Misungwi_Lambo la Budula,Misungwi,Ng_obo ,Lambo la Budula,-3.185833333,33.05027778,P1
+81,Misungwi_Lambo la Mabula,Misungwi,Ng_obo ,Lambo la Mabula,-3.358055556,33.08888889,P1
+82,Misungwi_Lambo la Ng'wanamaguha,Misungwi,Ng_obo ,Lambo la Ng'wanamaguha,-3.1625,33.17361111,P1
+83,Misungwi_Kisima cha Madaha,Misungwi,Ngudama ,Kisima cha Madaha,-2.815555556,33.20833333,P1
+84,Misungwi_Kisima cha Ng'wandomele Kaswahili,Misungwi,Ngudama ,Kisima cha Ng'wandomele Kaswahili,-2.848888889,34.04555556,P1
+85,Misungwi_Kisima cha Nkando,Misungwi,Ngudama ,Kisima cha Nkando,-2.726666667,33.19611111,P1
+86,Misungwi_Lambo la Mhana,Misungwi,Ngudama ,Lambo la Mhana,-2.789444444,33.99694444,P1
+87,Misungwi_Lambo la Ng'wamhabi,Misungwi,Ngudama ,Lambo la Ng'wamhabi,-2.9,34.12611111,P1
+88,Misungwi_Kwa Fumu,Misungwi,Nyang_holongo ,Kwa Fumu,-2.746111111,33.14083333,P1
+89,Misungwi_Mabingobingo Site 1,Misungwi,Nyang_holongo ,Mabingobingo Site 1,-2.960833333,33.17138889,P3
+90,Misungwi_Mabingobingo Site 2,Misungwi,Nyang_holongo ,Mabingobingo Site 2,-2.961111111,33.17444444,P3
+91,Misungwi_Madelelya Site 2,Misungwi,Nyang_holongo ,Madelelya Site 2,-2.755555556,33.03833333,P1
+92,Misungwi_Madelelya Site 3,Misungwi,Nyang_holongo ,Madelelya Site 3,-2.7525,33.03083333,P1
+93,Misungwi_Kisima cha Nzengo Matunge,Misungwi,Shilalo ,Kisima cha Nzengo Matunge,-3.241388889,33.14861111,P1
+94,Misungwi_Lambo la Kisunge,Misungwi,Shilalo ,Lambo la Kisunge,-3.158611111,33.1525,P1
+95,Misungwi_Lambo la Nzengo Matunge,Misungwi,Shilalo ,Lambo la Nzengo Matunge,-3.253888889,33.14444444,P1
+96,Misungwi_Lambo la Nzengo Shilaloshanguku,Misungwi,Shilalo ,Lambo la Nzengo Shilaloshanguku,-3.236388889,33.09138889,P1
+97,Misungwi_Lambo/Kisima cha Manegese,Misungwi,Shilalo ,Lambo/Kisima cha Manegese,-3.258333333,33.12888889,P1
+98,Sengerema_Lambo la Cosmas Ngusule,Sengerema,Isole ,Lambo la Cosmas Ngusule,-2.920555556,32.73305556,P1
+99,Sengerema_Lambo la Joseph Malyengete,Sengerema,Isole ,Lambo la Joseph Malyengete,-2.983333333,32.90944444,P1
+100,Sengerema_Lambo la Laurian Edward,Sengerema,Isole ,Lambo la Laurian Edward,-2.890555556,32.82083333,P3
+101,Sengerema_Lambo la Paul Lupama,Sengerema,Isole ,Lambo la Paul Lupama,-2.97,32.92027778,P1
+102,Sengerema_Kisima cha James Yamliga,Sengerema,Kasungamile ,Kisima cha James Yamliga,-2.774722222,32.96694444,P1
+103,Sengerema_Kisima cha Jeremia,Sengerema,Kasungamile ,Kisima cha Jeremia,-2.699166667,32.83888889,P1
+104,Sengerema_Kisima cha Lazaro Makumiabili,Sengerema,Kasungamile ,Kisima cha Lazaro Makumiabili,-2.711388889,32.83388889,P1
+105,Sengerema_Kisima cha Marco Mabina,Sengerema,Kasungamile ,Kisima cha Marco Mabina,-2.736111111,32.85361111,P1
+106,Sengerema_Lambo/Kisima cha Ing'ombe,Sengerema,Kasungamile ,Lambo/Kisima cha Ing'ombe,-2.693611111,32.72138889,P1
+107,Sengerema_Kisima cha Igogo,Sengerema,Nyamililo ,Kisima cha Igogo,-2.593611111,32.69722222,P1
+108,Sengerema_Kisima cha kwa Buta,Sengerema,Nyamililo ,Kisima cha kwa Buta,-2.659722222,32.71361111,P1
+109,Sengerema_Lambo la kwa Njimba,Sengerema,Nyamililo ,Lambo la kwa Njimba,-2.647222222,32.80194444,P1
+110,Sengerema_Lambo/Mtoni kwa Msonga,Sengerema,Nyamililo ,Lambo/Mtoni kwa Msonga,-2.620833333,32.77,P1
